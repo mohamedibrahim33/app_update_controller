@@ -109,9 +109,11 @@ final class UpdatePolicy {
       final maintenance = rules['maintenance_mode'] ?? false;
       if (maintenance is! bool) throw const FormatException();
       if (maintenance) {
+        // Presentation errors must not turn a known block into a failed check.
+        final message = rules['maintenance_message'];
         return UpdateResult._(
           UpdateStatus.maintenance,
-          message: _text(rules['maintenance_message']),
+          message: message is String ? _text(message) : null,
         );
       }
       final installed = _version(version);

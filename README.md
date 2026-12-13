@@ -53,7 +53,7 @@ This returns `UpdateStatus.optional`. Change the installed version to `1.1.0` fo
 }
 ```
 
-Rules are evaluated for the selected platform only. An empty object means no restrictions. Missing platforms and invalid rule types produce `unavailable`. Unknown fields, including legacy `meta`, are ignored.
+Rules are evaluated for the selected platform only. An empty object means no restrictions. Missing platforms and invalid rule types produce `unavailable`. When `maintenance_mode` is true, a missing, blank or non-string message uses the localized fallback and keeps access blocked. Unknown fields, including legacy `meta`, are ignored.
 
 | Order | Condition | Status | Blocks access |
 | --- | --- | --- | --- |
