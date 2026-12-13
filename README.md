@@ -24,6 +24,8 @@ dependencies:
       ref: 622223e6d89b93dd525c2c22c39a19e4818c5293
 ```
 
+[API reference for 1.0.0](https://pub.dev/documentation/app_update_controller/1.0.0/) · [Release notes](https://github.com/mohamedibrahim33/app_update_controller/releases/tag/v1.0.0)
+
 ## Quick start
 
 ```dart

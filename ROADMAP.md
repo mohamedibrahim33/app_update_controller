@@ -27,5 +27,6 @@ Baseline `flutter pub outdated` found Dio 5.9.0 (5.11.1 resolvable), package_inf
 - [x] Verify a clean installation from GitHub, Android emulator behavior and iOS simulator startup.
 - [x] Preserve the maintenance block when optional display text is malformed and test recovery on retry.
 - [x] Verify package layout and API documentation, and prepare the 1.0.0 release.
+- [ ] Evaluate the [standalone Material library](https://pub.dev/packages/material_ui) before changing the minimum Flutter SDK. Its 1.0.0 release requires Flutter 3.44.0, while this package supports 3.35.7. Keep the current API working for existing hosts during the migration.
 - [ ] Document additional compatibility evidence when available, including physical-device store handoff and live Remote Config.
 - [ ] Track genuine integrations and recurring issues before prioritizing persistent caching or staged rollouts.
