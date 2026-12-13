@@ -1,0 +1,13 @@
+name: Feature request
+description: Describe a real update or maintenance workflow.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Who is affected and what is the current workaround?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Proposed behavior and compatibility considerations

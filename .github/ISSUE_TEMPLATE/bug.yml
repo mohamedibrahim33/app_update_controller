@@ -1,0 +1,22 @@
+name: Incorrect decision or UI failure
+description: Report a reproducible bug with sanitized inputs.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Package, Flutter, OS, installed version and build
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal configuration and steps
+      description: Remove credentials, private endpoints and user information.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual outcomes
+    validations:
+      required: true
