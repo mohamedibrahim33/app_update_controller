@@ -1,17 +1,27 @@
 # App Update Controller
 
+[![Verify package](https://github.com/mohamedibrahim33/app_update_controller/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/mohamedibrahim33/app_update_controller/actions/workflows/verify.yml)
+
 Decide whether an Android or iOS installation can continue, should see an update suggestion, must upgrade, or is temporarily under maintenance. Use a single JSON document across devices, even when Android and iOS ship on different schedules.
 
 The package provides a decision engine and an optional Material dialog. Your application supplies the installed version, navigation, trusted store destination and any state management. No account, Firebase SDK or store scraping is required.
 
-## Try it locally
+## Installation
 
-The package is awaiting its first publication. Use Flutter 3.35.7 or later with Dart 3.9.2 or later. Point your app to a local checkout and run `flutter pub get`.
+Use Flutter 3.35.7 or later with Dart 3.9.2 or later. To install the hosted package from [pub.dev](https://pub.dev/packages/app_update_controller), run this in your Flutter application.
+
+```sh
+flutter pub add app_update_controller
+```
+
+To use the same library code directly from GitHub, add this dependency to your app's `pubspec.yaml` and run `flutter pub get`. The revision pins the maintenance fix and works independently of the hosted package.
 
 ```yaml
 dependencies:
   app_update_controller:
-    path: ../app_update_controller
+    git:
+      url: https://github.com/mohamedibrahim33/app_update_controller.git
+      ref: 622223e6d89b93dd525c2c22c39a19e4818c5293
 ```
 
 ## Quick start

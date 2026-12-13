@@ -2,7 +2,7 @@
 
 ## Audit · 13 December 2026
 
-The baseline is [147f90e](https://github.com/mohamedibrahim33/app_update_controller/commit/147f90ed7c40857de6634816cf1c5d6a179ba357), the sole commit on main, with 137 tracked files and no release tags. The six platform runners wrap a Flutter application. The update logic lives in two Dart controllers. No package entry point, CI, release process or license existed at that revision.
+The baseline is [147f90e](https://github.com/mohamedibrahim33/app_update_controller/commit/147f90ed7c40857de6634816cf1c5d6a179ba357), the only commit on main at the start of the audit, with 137 tracked files and no release tags. The six platform runners wrap a Flutter application. The update logic lives in two Dart controllers. No package entry point, CI, release process or license existed at that revision.
 
 | Priority | Finding | Acceptance check |
 | --- | --- | --- |
@@ -24,6 +24,8 @@ Baseline `flutter pub outdated` found Dio 5.9.0 (5.11.1 resolvable), package_inf
 - [x] Extract a decision engine, configuration sources and explicit failure policy.
 - [x] Exercise the public API, localization, recovery and mobile example.
 - [x] Add contributor documentation, governance, CI and release validation.
-- [ ] Verify Android and iOS on devices, including store handoff and recovery from maintenance.
-- [ ] Review the API with maintainers, validate the final archive, confirm publisher access and obtain approval for 1.0.0.
+- [x] Verify a clean installation from GitHub, Android emulator behavior and iOS simulator startup.
+- [x] Preserve the maintenance block when optional display text is malformed and test recovery on retry.
+- [x] Verify package layout and API documentation, and prepare the 1.0.0 release.
+- [ ] Document additional compatibility evidence when available, including physical-device store handoff and live Remote Config.
 - [ ] Track genuine integrations and recurring issues before prioritizing persistent caching or staged rollouts.
