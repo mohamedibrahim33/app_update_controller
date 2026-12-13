@@ -1,0 +1,26 @@
+# Keep the archive focused on the package and the runnable Dart example.
+.github/
+.vscode/
+.idea/
+.dart_tool/
+build/
+coverage/
+.flutter-plugins*
+.pub/
+*.log
+*.iml
+.DS_Store
+pubspec.lock
+example/android/
+example/ios/
+example/linux/
+example/macos/
+example/web/
+example/windows/
+example/.metadata
+AGENTS.md
+ROADMAP.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+docs/
