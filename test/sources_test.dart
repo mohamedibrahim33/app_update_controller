@@ -1,7 +1,9 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
+
 import 'package:app_update_controller/app_update_controller.dart';
+import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -11,6 +13,17 @@ class _Bundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async =>
       ByteData.sublistView(utf8.encode('{"ios":{"maintenance_mode":true}}'));
+}
+
+class _OwnedClient extends MockClient {
+  _OwnedClient(super.handler);
+  bool closed = false;
+
+  @override
+  void close() {
+    closed = true;
+    super.close();
+  }
 }
 
 void main() {
@@ -28,6 +41,44 @@ void main() {
       UpdateStatus.maintenance,
     );
     expect((await check(() => '{"ios":{}}')).status, UpdateStatus.current);
+  });
+  test(
+    'maintenance can end on retry without recreating the controller',
+    () async {
+      var document = '{"ios":{"maintenance_mode":true}}';
+      final controller = AppUpdateController(
+        source: () => document,
+        policy: const UpdatePolicy(blockOnFailure: true),
+      );
+      Future<UpdateResult> recheck() =>
+          controller.check(platform: UpdatePlatform.ios, version: '1.0.0');
+      expect((await recheck()).status, UpdateStatus.maintenance);
+      document = 'invalid';
+      expect((await recheck()).blocksAccess, isTrue);
+      document = '{"ios":{"maintenance_mode":false}}';
+      expect((await recheck()).status, UpdateStatus.current);
+    },
+  );
+  test('missing assets follow the configured failure policy', () async {
+    String missing() => throw FlutterError('Unable to load asset');
+    expect((await check(missing)).failure, UpdateFailure.source);
+    expect((await check(missing, strict: true)).blocksAccess, isTrue);
+  });
+  test('REST closes clients it creates on success and error', () async {
+    for (final status in [200, 503]) {
+      final owned = _OwnedClient(
+        (_) async => http.Response('{"ios":{}}', status),
+      );
+      final result = await http.runWithClient(
+        () => check(restSource(uri)),
+        () => owned,
+      );
+      expect(
+        result.status,
+        status == 200 ? UpdateStatus.current : UpdateStatus.unavailable,
+      );
+      expect(owned.closed, isTrue);
+    }
   });
   test('remote config reads activated or cached value', () async {
     var activated = false;
