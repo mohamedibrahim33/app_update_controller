@@ -124,12 +124,13 @@ class _PlaygroundState extends State<Playground> {
         await _openStore(context);
       }
     } on ArgumentError {
-      if (context.mounted)
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(_t('Check CONFIG_URL.', 'راجع عنوان الإعدادات.')),
           ),
         );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
