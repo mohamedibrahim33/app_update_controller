@@ -83,6 +83,22 @@ void main() {
       expect(action, UpdateAction.retry);
     }
   });
+  testWidgets('invalid maintenance copy falls back to local text and retry', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      '{"maintenance_mode":true,"maintenance_message":{"en":"Closed"}}',
+    );
+    expect(find.text(const UpdateStrings().service), findsOneWidget);
+    expect(find.text('Update now'), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(action, isNull);
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(action, UpdateAction.retry);
+  });
   testWidgets('current skips the dialog', (tester) async {
     await open(tester, '{}');
     expect(action, UpdateAction.later);

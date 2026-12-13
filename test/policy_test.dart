@@ -42,6 +42,23 @@ void main() {
     expect(result.message, 'Closed');
     expect(result.blocksAccess, isTrue);
   });
+  test('an invalid display message cannot cancel maintenance', () {
+    for (final message in [
+      42,
+      {'en': 'Closed'},
+      ['text'],
+      '   ',
+      null,
+    ]) {
+      final result = check({
+        'maintenance_mode': true,
+        'maintenance_message': message,
+      });
+      expect(result.status, UpdateStatus.maintenance, reason: '$message');
+      expect(result.blocksAccess, isTrue);
+      expect(result.message, isNull);
+    }
+  });
   test('exact recall overrides suggestions and ignores metadata', () {
     final result = check({
       'exact_blocked_version': '1.0.0+2',
