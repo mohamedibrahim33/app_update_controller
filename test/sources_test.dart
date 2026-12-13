@@ -109,4 +109,28 @@ void main() {
       );
     },
   );
+  test('REST timeouts do not close an injected client', () async {
+    var calls = 0;
+    final client = MockClient((_) async {
+      if (++calls == 1) return Completer<http.Response>().future;
+      return http.Response('{"ios":{}}', 200);
+    });
+    addTearDown(client.close);
+    final source = restSource(
+      uri,
+      client: client,
+      timeout: const Duration(milliseconds: 20),
+    );
+    expect((await check(source)).failure, UpdateFailure.timeout);
+    expect((await check(source)).status, UpdateStatus.current);
+    expect(calls, 2);
+  });
+  test('refresh failures never silently reuse cached policy', () async {
+    final source = remoteConfigSource(
+      key: 'policy',
+      getString: (_) => fail('unexpected read'),
+      fetchAndActivate: () async => throw const SocketException('offline'),
+    );
+    expect((await check(source, strict: true)).failure, UpdateFailure.source);
+  });
 }
