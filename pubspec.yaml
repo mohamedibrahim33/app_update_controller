@@ -23,3 +23,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+screenshots:
+  - description: The example on an iPhone simulator with platform selection, failure policy and update scenarios.
+    path: screenshots/playground.png

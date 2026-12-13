@@ -21,9 +21,9 @@ Baseline `flutter pub outdated` found Dio 5.9.0 (5.11.1 resolvable), package_inf
 ## Milestones
 
 - [x] Audit the repository, baseline checks and alternatives.
-- [ ] Extract a decision engine, configuration sources and explicit failure policy.
-- [ ] Exercise the public API, localization, recovery and mobile example.
-- [ ] Add contributor documentation, governance, CI and release validation.
+- [x] Extract a decision engine, configuration sources and explicit failure policy.
+- [x] Exercise the public API, localization, recovery and mobile example.
+- [x] Add contributor documentation, governance, CI and release validation.
 - [ ] Verify Android and iOS on devices, including store handoff and recovery from maintenance.
 - [ ] Review the API with maintainers, validate the final archive, confirm publisher access and obtain approval for 1.0.0.
 - [ ] Track genuine integrations and recurring issues before prioritizing persistent caching or staged rollouts.
