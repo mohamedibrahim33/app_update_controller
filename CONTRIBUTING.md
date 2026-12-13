@@ -4,7 +4,7 @@ Start with a reproducible update scenario. Include your Flutter version, platfor
 
 ## Local verification
 
-Use Flutter 3.35.7 or 3.38.9. Run the following from a clean checkout.
+Use Flutter 3.35.7 or 3.38.9 for reproducible checks. CI also runs both test suites against the current stable channel. That job reports new informational diagnostics while failing on warnings and errors. The pinned SDKs enforce the formatting and lint baseline. Run the following from a clean checkout.
 
 ```sh
 flutter pub get
